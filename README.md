@@ -67,8 +67,10 @@ python check_db.py
 ---
 
 ## Docs & Deliverables
-- **Flow Diagram:** [docs/flow.md](docs/flow.md) / `docs/flow.png`
-- **Integration Design (1-page):** [docs/integration_design.md](docs/integration_design.md) / `docs/integration_design.pdf`
+- **Flow Diagram:** [docs/flow.png](docs/flow.png)
+- **Integration Design (1-page):** [docs/integration_design.pdf](docs/integration_design.pdf)
+- **Test Results (8 assignment cases):** [docs/assignment_test_result.md](docs/assignment_test_result.md)
+- **Technician Briefing:** [docs/technician_briefing.md](docs/technician_briefing.md)
 - **Fine-Tuning JSONL Samples (10 Hindi/English examples):** [data/samples.jsonl](data/samples.jsonl)
 - **FAQ & Price List:** [data/faq.md](data/faq.md)
 
