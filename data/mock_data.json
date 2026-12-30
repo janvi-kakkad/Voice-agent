@@ -1,0 +1,127 @@
+{
+  "visits": [
+    {
+      "id": 1,
+      "name": "Asha",
+      "slot": "09:00-11:00",
+      "replies": [
+        "7",
+        "7",
+        "7"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "Bharat",
+      "slot": "09:00-11:00",
+      "replies": []
+    },
+    {
+      "id": 3,
+      "name": "Charu",
+      "slot": "11:00-13:00",
+      "replies": [
+        "1",
+        "Actually, I will not be home",
+        "reschedule",
+        "evening",
+        "Washing machine not spinning, near market"
+      ]
+    },
+    {
+      "id": 4,
+      "name": "Dev",
+      "slot": "14:00-16:00",
+      "replies": [
+        "1",
+        "Come sometime after lunch, maybe",
+        "not sure",
+        "maybe later",
+        "still not sure"
+      ]
+    },
+    {
+      "id": 5,
+      "name": "Esha",
+      "slot": "11:00-13:00",
+      "replies": [
+        "3",
+        "AC not cooling, near temple, 9 to 11",
+        "yes"
+      ]
+    },
+    {
+      "id": 6,
+      "name": "Farhan",
+      "slot": "14:00-16:00",
+      "replies": [
+        "1",
+        "There is a burning smell from the AC"
+      ]
+    },
+    {
+      "id": 7,
+      "name": "Gita",
+      "slot": "16:00-18:00",
+      "replies": [
+        "1",
+        "How much will the repair cost?",
+        "Fridge not cooling, opposite City Mall",
+        "evening"
+      ]
+    },
+    {
+      "id": 8,
+      "name": "Harsh",
+      "slot": "16:00-18:00",
+      "replies": [
+        "Do not call me again"
+      ]
+    },
+    {
+      "id": 9,
+      "name": "Isha",
+      "slot": "09:00-11:00",
+      "replies": [
+        "1",
+        "Geyser not heating, behind bus stand",
+        "9 to 11"
+      ]
+    },
+    {
+      "id": 10,
+      "name": "Jay",
+      "slot": "11:00-13:00",
+      "replies": [
+        "2"
+      ]
+    }
+  ],
+  "technicians": [
+    "Ravi",
+    "Suresh",
+    "Imran"
+  ],
+  "waiting_list": [
+    {
+      "name": "Kiran",
+      "slot": "11:00-13:00",
+      "priority": 1
+    },
+    {
+      "name": "Lata",
+      "slot": "14:00-16:00",
+      "priority": 2
+    },
+    {
+      "name": "Manoj",
+      "slot": "16:00-18:00",
+      "priority": 3
+    },
+    {
+      "name": "Neha",
+      "slot": "09:00-11:00",
+      "priority": 4
+    }
+  ]
+}

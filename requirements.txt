@@ -1,0 +1,10 @@
+zlanggraph
+langchain
+langsmith
+pydantic
+python-dotenv
+langchain-google-genai
+langchain-core
+psycopg[binary]
+pymongo
+numpy
