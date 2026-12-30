@@ -40,4 +40,5 @@ The demo resets these tables on each run, so use a database made only for this p
 4 two-hour slots, 3 technicians, 3 call attempts. Customer replies are scripted in `data/mock_data.json`.
 
 ## LangSmith traces
-Success: a normal run. Failure: run with `GEMINI_MODEL=wrong-model` (caused on purpose to test the fallback).
+- **Success:** https://aws.smith.langchain.com/public/0055410c-a74e-4585-880e-ee8e6a2fb5fd/r/01a2c6f0-b1e6-75e1-a4a2-da8af60fbcb2?start_time=2026-12-30T12%3A33%3A12.678966Z
+- **Failure (`GEMINI_MODEL=wrong-model`, caused on purpose to test the fallback):** https://aws.smith.langchain.com/public/3a1213c2-f53f-4ec6-ad96-75e204d19829/r/01a2c6ea-13e9-7587-8b56-96c0c0b4f9f8?start_time=2026-12-30T12%3A25%3A59.017569Z

@@ -23,7 +23,8 @@ def store():
 
 def answer(question):
     if not os.getenv("GOOGLE_API_KEY"):  # offline: keyword match
-        keys = {"visit charge": "Visit charge", "warranty": "warranty"}
+        keys = {"visit charge": "Visit charge", "विजिट चार्ज": "Visit charge",
+                "warranty": "warranty", "वारंटी": "warranty"}
         return next((f for k, v in keys.items() if k in question.lower()
                      for f in facts() if v in f), None)
     try:

@@ -9,11 +9,13 @@ from app.rules import cancel_request, hazard, is_yes, off_script, stop_request
 from app.state import SLOTS
 from app.talk import say
 
-NOT_HOME = ("not be home", "won't be home", "ghar pe nahi")
-UNSURE = ("maybe", "not sure", "shayad")
-TIMES = {"9 to 11": SLOTS[0], "11 to 1": SLOTS[1], "after lunch": SLOTS[2],
-         "2 to 4": SLOTS[2], "evening": SLOTS[3]}
-APPLIANCE = r"\b(ac|fridge|washing|geyser|microwave|cooling|heating|leak\w*|not working)\b"
+NOT_HOME = ("not be home", "won't be home", "ghar pe nahi", "घर पर नहीं", "घर पे नहीं", "घर पर कोई नहीं")
+UNSURE = ("maybe", "not sure", "shayad", "शायद", "पक्का नहीं", "पता नहीं")
+TIMES = {"9 to 11": SLOTS[0], "9 से 11": SLOTS[0], "सुबह": SLOTS[0],
+         "11 to 1": SLOTS[1], "11 से 1": SLOTS[1],
+         "after lunch": SLOTS[2], "दोपहर के बाद": SLOTS[2], "2 to 4": SLOTS[2], "2 से 4": SLOTS[2],
+         "evening": SLOTS[3], "4 to 6": SLOTS[3], "4 से 6": SLOTS[3], "शाम": SLOTS[3]}
+APPLIANCE = r"\b(ac|fridge|washing|geyser|microwave|cooling|heating|leak\w*|not working)\b|गीज़र|एसी|फ्रिज|वाशिंग|माइक्रोवेव|गरम|ठंडा|लीक|खराब|बंद|चल नहीं"
 TRANSFER = "Let me transfer the call to our technician."
 FLAGS = ("urgent", "unsure", "not_home", "other_request")
 
@@ -26,7 +28,8 @@ class Escalate(Exception):
 
 def keyword_extract(text):
     low = text.lower()
-    landmark = re.search(r"\b(near|opposite|behind)\b[^,.]*", text, re.I)
+    landmark = (re.search(r"\b(near|opposite|behind)\b[^,.]*", text, re.I)
+                or re.search(r"[^,।]+?\sके\s(?:पास|पीछे|सामने)", text))
     problem = None
     if re.search(APPLIANCE, low):
         problem = re.split(r",|\b(?:near|opposite|behind)\b", text, maxsplit=1, flags=re.I)[0].strip() or text
@@ -34,7 +37,7 @@ def keyword_extract(text):
     is_time_question = bool(slot and re.search(r"^\s*(can|could|will|would) you come\b", low))
     return {
         "problem": problem,
-        "landmark": landmark.group(0) if landmark else None,
+        "landmark": landmark.group(0).strip() if landmark else None,
         "slot": slot,
         "urgent": hazard(text),
         "not_home": any(w in low for w in NOT_HOME),
@@ -132,9 +135,10 @@ def run_details(visit, booked, capacity):
         info = listen("Please tell the problem, an address/landmark and your preferred time.")
         if info["not_home"]:
             choice = ask("Do you want to reschedule the time or date, or would you like to cancel?")
-            if "date" in choice.lower() or off_script(choice):
+            if "date" in choice.lower() or "तारीख" in choice or "दिन" in choice or off_script(choice):
                 raise Escalate("transfer", "Wants to reschedule to another date")
-            if "reschedule" not in choice.lower() and "time" not in choice.lower() and not is_yes(choice):
+            if ("reschedule" not in choice.lower() and "time" not in choice.lower()
+                    and "समय" not in choice and "टाइम" not in choice and "बदल" not in choice and not is_yes(choice)):
                 raise Escalate("transfer", "Will not be home; next step unclear")
             v["intent"] = "reschedule"
             slot = extract(choice).get("slot") or listen("Which time tomorrow suits you? (9-11, 11-1, 2-4, or 4-6)")["slot"]

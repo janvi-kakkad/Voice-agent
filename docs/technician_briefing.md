@@ -6,7 +6,7 @@
   - Address/Landmark: behind bus stand
 - **14:00-16:00 Esha: GO**
   - Problem: AC not cooling
-  - Address/Landmark: near temple
+  - Address/Landmark: temple
 - **16:00-18:00 Charu: GO**
   - Problem: Washing machine not spinning
   - Address/Landmark: near market
@@ -17,7 +17,7 @@
 - **14:00-16:00 Dev: WAIT: confirm before leaving**
 - **16:00-18:00 Gita: GO**
   - Problem: Fridge not cooling
-  - Address/Landmark: opposite City Mall
+  - Address/Landmark: City Mall
   - Open item: Unanswered question: How much will the repair cost?
 
 ## Suresh
